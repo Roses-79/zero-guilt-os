@@ -371,8 +371,9 @@ code {
   padding-top: 1rem;
 }
 
-.is-hidden {
-  display: none;
+.is-hidden,
+[hidden] {
+  display: none !important;
 }
 
 .demo-meta {
