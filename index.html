@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero-Guilt Solo-Operator OS — Musō Studio (@dokodo_os)</title>
+  <meta name="description" content="A minimalist Notion and Google Sheets operating system for solo operators, freelancers, and ADHD brains who abandon bloated 40-property templates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Musō Studio home">
+        <img src="assets/musashi_pfp.png" alt="Musō Studio ink-wash emblem" width="40" height="40" class="brand-mark">
+        <span class="brand-text">
+          <span class="brand-name">Musō Studio</span>
+          <span class="brand-handle">@dokodo_os</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#system">System</a>
+        <a href="#proof">Proof</a>
+        <a href="#studio">Studio</a>
+        <a class="nav-cta" href="https://youseftamer.gumroad.com/l/zero-guilt-notion-focus-os" target="_blank" rel="noopener noreferrer">Get Free OS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-thesis">Seven properties. Zero guilt. Built for solo operators.</h1>
+          <p class="hero-lead">
+            A minimalist Notion and Google Sheets operating system for freelancers and ADHD brains who abandon 40-property templates.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary cta-primary" href="https://youseftamer.gumroad.com/l/zero-guilt-notion-focus-os" target="_blank" rel="noopener noreferrer">
+              <span>Get Free Focus OS</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="https://youseftamer.gumroad.com/l/freelance-invoice-tax-sheet-notion-portal" target="_blank" rel="noopener noreferrer">
+              <span>Pro Bundle ($14 w/ SAVE5)</span>
+            </a>
+          </div>
+
+          <dl class="hero-facts" aria-label="Core specifications">
+            <div class="fact-item">
+              <dt>Focus OS</dt>
+              <dd>7 properties · Today's 3 cap · $0+</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Pro Bundle</dt>
+              <dd>Sheets Tax OS + 5-col Portal · $14 w/ SAVE5</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside id="system" class="hero-demo" aria-label="Interactive comparison: 7-Property Focus vs 40-Property Bloat">
+          <div class="demo-toolbar">
+            <div class="segmented" role="group" aria-label="Template complexity comparison">
+              <button type="button" class="seg-btn is-active" data-mode="focus" aria-pressed="true">7-Property Focus</button>
+              <button type="button" class="seg-btn" data-mode="bloat" aria-pressed="false">40-Property Bloat</button>
+            </div>
+            <button type="button" id="reset-demo-btn" class="reset-btn">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2.5 8A5.5 5.5 0 1 1 4.1 11.9M2.5 8V4.5M2.5 8H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>10-second reset</span>
+            </button>
+          </div>
+
+          <div id="demo-focus-panel" class="demo-panel">
+            <div class="demo-meta">
+              <span class="demo-title" id="demo-status-label">Today's 3 · 3 of 3 active (sample)</span>
+              <label class="filter-toggle">
+                <input type="checkbox" id="low-energy-toggle">
+                <span>Low-Energy Wins</span>
+              </label>
+            </div>
+
+            <div class="prop-strip" aria-label="The 7 properties">
+              <span>Task</span>
+              <span>Status</span>
+              <span>Today's 3</span>
+              <span>Energy</span>
+              <span>Due</span>
+              <span>Project</span>
+              <span>Done</span>
+            </div>
+
+            <ul class="task-list" id="focus-task-list">
+              <li class="task-row" data-energy="low" data-today="true">
+                <button type="button" class="task-check" aria-label="Toggle task completion" aria-pressed="false"></button>
+                <span class="task-name">Send invoice #104 to retainer client</span>
+                <span class="task-tag">Low Energy</span>
+              </li>
+              <li class="task-row" data-energy="high" data-today="true">
+                <button type="button" class="task-check" aria-label="Toggle task completion" aria-pressed="false"></button>
+                <span class="task-name">Draft landing page copy for Q4 launch</span>
+                <span class="task-tag">Deep Focus</span>
+              </li>
+              <li class="task-row" data-energy="low" data-today="true">
+                <button type="button" class="task-check" aria-label="Toggle task completion" aria-pressed="false"></button>
+                <span class="task-name">Log weekly software receipts in Tax Sheet</span>
+                <span class="task-tag">Low Energy</span>
+              </li>
+            </ul>
+
+            <p class="demo-footnote" id="reset-feedback" aria-live="polite">
+              Sample workspace. Click "10-second reset" to clear missed items back to backlog without guilt.
+            </p>
+          </div>
+
+          <div id="demo-bloat-panel" class="demo-panel is-hidden" hidden>
+            <div class="demo-meta">
+              <span class="demo-title">Typical 40-Property Template (sample)</span>
+              <span class="bloat-warn">33 unused columns</span>
+            </div>
+            <div class="bloat-grid" aria-label="40 redundant template properties">
+              <span>Sprint</span><span>Story Pts</span><span>OKR Link</span><span>Quarter</span><span>Epic ID</span>
+              <span>Sub-Epic</span><span>Priority Score</span><span>Effort Matrix</span><span>RICE</span><span>WSJF</span>
+              <span>Assignee</span><span>Reviewer</span><span>QA Owner</span><span>Stakeholder</span><span>Department</span>
+              <span>Cost Center</span><span>Billable %</span><span>Est. Hours</span><span>Actual Hrs</span><span>Variance</span>
+              <span>Risk Level</span><span>Mitigation</span><span>Blocked By</span><span>Blocking</span><span>Parent Task</span>
+              <span>Child Tasks</span><span>Mood Tag</span><span>Habit Streak</span><span>Focus Music</span><span>Weather</span>
+              <span>Energy In</span><span>Energy Out</span><span>Sleep Hrs</span><span>Water ml</span><span>Review Date</span>
+              <span>Archive Rule</span><span>Sync Key</span><span>API ID</span><span>Rollup 1</span><span>Rollup 2</span>
+            </div>
+            <p class="demo-footnote">
+              Empty fields create friction. Friction creates avoidance.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="proof" class="proof-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built to be opened on low-energy days.</h2>
+          <p class="section-intro">
+            Inspect both editions below. Start free in Notion, or add the native Google Sheets Finance &amp; Tax OS and 5-column Client Portal.
+          </p>
+        </div>
+
+        <div class="edition-tabs" role="tablist" aria-label="Product editions">
+          <button type="button" role="tab" id="tab-free" class="edition-tab is-active" aria-selected="true" aria-controls="panel-free">
+            Free Focus OS ($0+)
+          </button>
+          <button type="button" role="tab" id="tab-pro" class="edition-tab" aria-selected="false" aria-controls="panel-pro">
+            Pro Bundle ($14 w/ SAVE5)
+          </button>
+        </div>
+
+        <div id="panel-free" class="edition-panel" role="tabpanel" aria-labelledby="tab-free">
+          <div class="proof-split">
+            <div class="proof-details">
+              <h3>Zero-Guilt Focus OS (Notion)</h3>
+              <p>
+                A single-database Notion system stripped down to seven fields you will actually maintain. Built around a hard <strong>Today's 3</strong> cap and a <strong>Low-Energy Wins</strong> filter for days when executive function is low.
+              </p>
+
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt>7-Property Schema</dt>
+                  <dd>Task, Status, Today's 3, Energy, Due, Project, Done, with zero empty columns.</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Today's 3 Cap</dt>
+                  <dd>Protects attention by limiting daily commitments to three concrete outcomes.</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Low-Energy Wins</dt>
+                  <dd>One-click filtered view surfacing quick, low-friction tasks to keep momentum.</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>10-Second Reset</dt>
+                  <dd>Move unfinished items back to backlog in seconds without red overdue walls.</dd>
+                </div>
+              </dl>
+
+              <div class="proof-actions">
+                <a class="btn btn-primary" href="https://youseftamer.gumroad.com/l/zero-guilt-notion-focus-os" target="_blank" rel="noopener noreferrer">Download Free on Gumroad</a>
+                <a class="btn btn-ghost" href="https://maize-jumper-e0d.notion.site/Zero-Guilt-Solo-Operator-Focus-OS-Free-Edition-4263a6a1bf6680f3b01bdacd97a95457" target="_blank" rel="noopener noreferrer">Preview Live Notion Edition</a>
+              </div>
+            </div>
+
+            <div class="proof-media">
+              <div class="device-switcher" role="group" aria-label="Screenshot viewport">
+                <button type="button" class="device-btn is-active" data-device="desktop" aria-pressed="true">Desktop View</button>
+                <button type="button" class="device-btn" data-device="mobile" aria-pressed="false">Mobile View</button>
+                <button type="button" class="device-btn" data-device="cover" aria-pressed="false">Edition Cover</button>
+              </div>
+
+              <figure class="media-frame">
+                <img id="free-preview-img" src="assets/notion_desktop_2048x1280.png" alt="Zero-Guilt Solo-Operator Focus OS in Notion desktop view" width="2048" height="1280">
+                <figcaption id="free-preview-caption">Notion desktop workspace: Today's 3 and Low-Energy Wins.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-pro" class="edition-panel is-hidden" role="tabpanel" aria-labelledby="tab-pro" hidden>
+          <div class="proof-split">
+            <div class="proof-details">
+              <h3>Pro Bundle: Finance &amp; Tax OS + Client Portal</h3>
+              <p>
+                Everything in Free Focus OS, paired with a native Google Sheets Finance &amp; Tax OS and a minimalist 5-column Notion Client Portal. Regularly <strong>$19</strong>, or <strong>$14</strong> with code <code>SAVE5</code>.
+              </p>
+
+              <dl class="spec-list">
+                <div class="spec-row">
+                  <dt>1,000-Row Capacity</dt>
+                  <dd>Native Google Sheets ledger with <code>SUMIFS</code> tax-deductible reserve and blank-date guards.</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>Zero-Guilt OS Script</dt>
+                  <dd>Bound Apps Script overdue-invoice highlighter with warning-protected formula ranges.</dd>
+                </div>
+                <div class="spec-row">
+                  <dt>5-Column Client Portal</dt>
+                  <dd><code>Active Clients</code> database, <code>Board</code> view, and 1-click client template in Notion.</dd>
+                </div>
+              </dl>
+
+              <div class="proof-actions">
+                <a class="btn btn-primary" href="https://youseftamer.gumroad.com/l/freelance-invoice-tax-sheet-notion-portal" target="_blank" rel="noopener noreferrer">Get Pro Bundle ($14 w/ SAVE5)</a>
+                <button type="button" id="copy-code-btn" class="btn btn-secondary">Copy Code: SAVE5</button>
+              </div>
+              <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+            </div>
+
+            <div class="proof-media">
+              <div class="sheet-preview" aria-label="Illustrative Google Sheets Finance and Tax OS preview">
+                <div class="sheet-bar">
+                  <span>Google Sheets Tax &amp; Invoice OS (Sample Data)</span>
+                  <button type="button" id="highlight-overdue-btn" class="overdue-toggle" aria-pressed="true">
+                    Overdue Nudge: On
+                  </button>
+                </div>
+
+                <div class="sheet-kpis">
+                  <div class="kpi-cell">
+                    <span class="kpi-label">Sample Collected</span>
+                    <strong class="kpi-val">$4,800</strong>
+                  </div>
+                  <div class="kpi-cell">
+                    <span class="kpi-label">Tax Reserve (25% SUMIFS)</span>
+                    <strong class="kpi-val">$1,200</strong>
+                  </div>
+                  <div class="kpi-cell">
+                    <span class="kpi-label">Protected Ranges</span>
+                    <strong class="kpi-val">Active</strong>
+                  </div>
+                </div>
+
+                <div class="table-scroll">
+                  <table class="sample-table">
+                    <thead>
+                      <tr>
+                        <th>Invoice</th>
+                        <th>Client</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>INV-101</td>
+                        <td>Kuro Studio</td>
+                        <td>$2,400</td>
+                        <td>Paid</td>
+                      </tr>
+                      <tr class="is-overdue-row">
+                        <td>INV-102</td>
+                        <td>Sora Labs</td>
+                        <td>$1,450</td>
+                        <td>Overdue (34d)</td>
+                      </tr>
+                      <tr>
+                        <td>INV-103</td>
+                        <td>Hana Design</td>
+                        <td>$2,400</td>
+                        <td>Paid</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <figure class="media-frame pro-cover-frame">
+                <img src="assets/pro_cover_1280x720.png" alt="Zero-Guilt Solo-Operator OS Pro Bundle cover" width="1280" height="720">
+                <figcaption>Pro Bundle: Google Sheets Finance &amp; Tax OS + 5-Column Notion Client Portal.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio" class="studio-section">
+      <div class="container">
+        <div class="banner-wrap">
+          <img src="assets/nature_banner.png" alt="Misty pine forest banner for Musō Studio" width="1920" height="480" class="studio-banner">
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-bio">
+            <img src="assets/musashi_pfp.png" alt="Yousef Tamer — Musō Studio" width="88" height="88" class="studio-avatar">
+            <div>
+              <h2>Musō Studio · Yousef Tamer</h2>
+              <p>
+                Inspired by Miyamoto Musashi's <em>Dokkōdō</em> (The Path of Aloneness): keep only what serves the work, and cut the rest away. Zero-Guilt OS is built for solo operators who want calm execution without maintaining a second job inside their productivity tool.
+              </p>
+            </div>
+          </div>
+
+          <ul class="studio-links" aria-label="Verified studio and product links">
+            <li>
+              <a href="https://youseftamer.gumroad.com" target="_blank" rel="noopener noreferrer">
+                <span>Gumroad Storefront</span>
+                <span class="link-meta">@dokodo_os</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://youseftamer.gumroad.com/l/zero-guilt-notion-focus-os" target="_blank" rel="noopener noreferrer">
+                <span>Free Focus OS</span>
+                <span class="link-meta">$0+ PWYW</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://youseftamer.gumroad.com/l/freelance-invoice-tax-sheet-notion-portal" target="_blank" rel="noopener noreferrer">
+                <span>Pro Bundle</span>
+                <span class="link-meta">$14 w/ SAVE5</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://maize-jumper-e0d.notion.site/Zero-Guilt-Solo-Operator-Focus-OS-Free-Edition-4263a6a1bf6680f3b01bdacd97a95457" target="_blank" rel="noopener noreferrer">
+                <span>Notion Free Edition</span>
+                <span class="link-meta">Live Preview</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Musō Studio (@dokodo_os) · Built by Yousef Tamer</p>
+      <p>Sample metrics shown in interactive previews are illustrative only.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
